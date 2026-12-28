@@ -1797,6 +1797,7 @@ mod tests {
             render_intrinsic_body(Intrinsic::Component(ComponentIntrinsic::CheckForDeadlock));
         assert!(check.contains("for (const state of ASYNC_STATE.values())"));
         assert!(check.contains("STORE_ASYNC_STATE.pendingHostOperations > 0"));
+        assert!(check.contains("typeof hostCanWake === 'function' && hostCanWake()"));
         assert!(check.contains("const root = task.getRootTask();"));
         assert!(check.contains(
             "new WebAssemblyRuntimeError('wasm trap: deadlock detected: event loop cannot make further progress')"

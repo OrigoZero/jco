@@ -474,16 +474,24 @@ pub fn ts_bindgen(
                  * identified by `path` and returning its compiled
                  * `WebAssembly.Module` object. This would use the
                  * `WebAssembly.Module` constructor on the web, for example.
+                 *
+                 * `hostCanWake`, asked when every task of the component waits and no
+                 * host operation is pending, answers whether the host will enter the
+                 * component again on its own (a timer that calls an export, say).
+                 * While it does, a task that waits for that is not taken for a
+                 * deadlock.
                  */
                 export function instantiate(
                     getCoreModule: (path: string) => WebAssembly.Module,
                     imports: ImportObject,
-                    instantiateCore?: (module: WebAssembly.Module, imports: Record<string, any>) => WebAssembly.Instance
+                    instantiateCore?: (module: WebAssembly.Module, imports: Record<string, any>) => WebAssembly.Instance,
+                    hostCanWake?: () => boolean
                 ): {camel};
                 export function instantiate(
                     getCoreModule: (path: string) => WebAssembly.Module | Promise<WebAssembly.Module>,
                     imports: ImportObject,
-                    instantiateCore?: (module: WebAssembly.Module, imports: Record<string, any>) => WebAssembly.Instance | Promise<WebAssembly.Instance>
+                    instantiateCore?: (module: WebAssembly.Module, imports: Record<string, any>) => WebAssembly.Instance | Promise<WebAssembly.Instance>,
+                    hostCanWake?: () => boolean
                 ): {camel} | Promise<{camel}>;
                 ",
                 );
@@ -511,11 +519,18 @@ pub fn ts_bindgen(
                      * identified by `path` and returning its compiled
                      * `WebAssembly.Module` object. This would use the
                      * `WebAssembly.Module` constructor on the web, for example.
+                     *
+                     * `hostCanWake`, asked when every task of the component waits and no
+                     * host operation is pending, answers whether the host will enter the
+                     * component again on its own (a timer that calls an export, say).
+                     * While it does, a task that waits for that is not taken for a
+                     * deadlock.
                      */
                     export function instantiate(
                         getCoreModule: (path: string) => WebAssembly.Module,
                         imports: ImportObject,
-                        instantiateCore?: (module: WebAssembly.Module, imports: Record<string, any>) => WebAssembly.Instance
+                        instantiateCore?: (module: WebAssembly.Module, imports: Record<string, any>) => WebAssembly.Instance,
+                        hostCanWake?: () => boolean
                     ): {camel};
                     ",
                 )
