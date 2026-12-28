@@ -516,7 +516,7 @@ impl JsBindgen<'_> {
             uwrite!(
                 output,
                 "\
-                    export function instantiate(getCoreModule, imports, instantiateCore = {}) {{
+                    export function instantiate(getCoreModule, imports, instantiateCore = {}, hostCanWake = undefined) {{
                         {}
                         {}
                         {}

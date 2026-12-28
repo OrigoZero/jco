@@ -141,6 +141,11 @@ impl ComponentIntrinsic {
                         {store_async_state}.deadlockCheck = setTimeout(() => {{
                             {store_async_state}.deadlockCheck = null;
                             if ({store_trap}.error !== null || {store_async_state}.pendingHostOperations > 0) {{ return; }}
+                            // A host that goes on entering the component (a timer that calls an
+                            // export, which wakes the task waiting for it) is a source of progress
+                            // no pending operation stands for. The host states it through the
+                            // `hostCanWake` it instantiated the component with.
+                            if (typeof hostCanWake === 'function' && hostCanWake()) {{ return; }}
 
                             const suspendedTasks = new Set();
                             for (const state of {async_state_map}.values()) {{
